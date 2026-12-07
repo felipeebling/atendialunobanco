@@ -1,10 +1,12 @@
 package com.example.appdeunojo;
 
 import android.content.Intent;
-import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
+import android.text.InputType;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -18,7 +20,8 @@ public class TelaLogin extends AppCompatActivity {
     private EditText etEmail, etSenha;
     private Button btnLogin, btnCadastrar;
     private TextView tvEsqueciSenha;
-    private SQLiteDatabase db;
+    private ImageView btnToggleSenha;
+    private boolean senhaVisivel = false;
     private conectadb banco;
 
     @Override
@@ -31,21 +34,50 @@ public class TelaLogin extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
         etEmail = findViewById(R.id.etEmail);
         etSenha = findViewById(R.id.etSenha);
         btnLogin = findViewById(R.id.btnLogin);
         btnCadastrar = findViewById(R.id.btnCadastrar);
         tvEsqueciSenha = findViewById(R.id.tvEsqueciSenha);
-        banco = new conectadb(TelaLogin.this);
-        SQLiteDatabase db = banco.getWritableDatabase();
+        btnToggleSenha = findViewById(R.id.btnToggleSenha);
 
-        btnLogin.setOnClickListener(v -> realizarLogin());
-        btnCadastrar.setOnClickListener(v -> realizarCadastro());
-        tvEsqueciSenha.setOnClickListener(v -> {
-            Intent intent = new Intent(this, TelaRecuperarSenha.class);
-            startActivity(intent);
+        banco = new conectadb(TelaLogin.this);
+
+        btnToggleSenha.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                senhaVisivel = !senhaVisivel;
+                if (senhaVisivel) {
+                    etSenha.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+                } else {
+                    etSenha.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+                }
+                etSenha.setSelection(etSenha.getText().length());
+            }
         });
 
+        btnLogin.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                realizarLogin();
+            }
+        });
+
+        btnCadastrar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                realizarCadastro();
+            }
+        });
+
+        tvEsqueciSenha.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(TelaLogin.this, TelaRecuperarSenha.class);
+                startActivity(intent);
+            }
+        });
     }
 
     private void realizarLogin() {
@@ -56,35 +88,24 @@ public class TelaLogin extends AppCompatActivity {
             Toast.makeText(this, "Preencha todos os campos", Toast.LENGTH_SHORT).show();
             return;
         }
+
         ProfessoresController controller = new ProfessoresController(this);
+        Professores professor = controller.PFlogin(email, senha);
 
-            Professores professor = controller.PFlogin(email, senha);
-
-
-
-        if (professor != null && professor.getEmail() != null){
+        if (professor != null && professor.getEmail() != null) {
             Intent intent = new Intent(this, TelaHome.class);
             intent.putExtra("professor", professor);
-
-
             startActivity(intent);
             finish();
-        }else{
+        } else {
             Toast.makeText(this, "Usuário ou senha incorretos", Toast.LENGTH_SHORT).show();
         }
-
-
-
-
     }
 
     private void realizarCadastro() {
         Toast.makeText(this, "Redirecionando para cadastro...", Toast.LENGTH_SHORT).show();
-
         Intent intent = new Intent(this, TelaCadastro.class);
         startActivity(intent);
         finish();
-        // Lógica de cadastro pode ser acoplada aqui ou abrir uma nova tela
     }
-
 }

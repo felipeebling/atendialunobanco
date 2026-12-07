@@ -1,228 +1,417 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true"
-    tools:context=".TelaNovoAtendimento">
+    android:layout_height="match_parent">
 
-    <LinearLayout
+    <!-- Fundo de ondas -->
+    <ImageView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_height="match_parent"
+        android:layout_marginTop="175dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/fundo_formas"
+        android:contentDescription="@null" />
 
-        <TextView
-            android:id="@+id/tvTituloForm"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Novo atendimento"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#018D3E"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Estudante participante *"
-            android:textStyle="bold"
-            android:textSize="12sp"
-            android:layout_marginBottom="4dp" />
-
-        <Spinner
-            android:id="@+id/spEstudantes"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginBottom="12dp" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <LinearLayout
+            android:id="@+id/main"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="12dp">
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:paddingBottom="80dp"
+            tools:context=".TelaNovoAtendimento">
 
-            <LinearLayout
-                android:layout_width="0dp"
+            <!-- Top Bar com Botão Voltar e Logo -->
+            <RelativeLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_marginBottom="12dp">
+
+                <ImageView
+                    android:id="@+id/btnVoltar"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:padding="4dp"
+                    app:srcCompat="@drawable/ic_back_arrow"
+                    android:contentDescription="@null" />
+
+                <ImageView
+                    android:layout_width="160dp"
+                    android:layout_height="50dp"
+                    android:layout_centerInParent="true"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/icone_letra"
+                    android:contentDescription="@null" />
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/tvTituloForm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="Novo atendimento"
+                android:textColor="#015E30"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <!-- Card de Formulário -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_rounded"
                 android:orientation="vertical"
-                android:layout_marginEnd="8dp">
+                android:padding="16dp">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Data prevista *"
-                    android:textStyle="bold"
+                    android:layout_marginBottom="4dp"
+                    android:text="Estudante participante *"
+                    android:textColor="#015E30"
                     android:textSize="12sp"
-                    android:layout_marginBottom="4dp" />
+                    android:textStyle="bold" />
 
-                <EditText
-                    android:id="@+id/etData"
+                <Spinner
+                    android:id="@+id/spEstudantes"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_input_rounded" />
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="2026-11-14"
-                    android:inputType="date" />
-            </LinearLayout>
+                    android:layout_marginBottom="12dp"
+                    android:orientation="horizontal">
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:layout_marginStart="8dp">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:text="Data prevista *"
+                            android:textColor="#015E30"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <EditText
+                            android:id="@+id/etData"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:background="@drawable/bg_input_rounded"
+                            android:hint="2026-11-14"
+                            android:inputType="date"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:text="Horário previsto *"
+                            android:textColor="#015E30"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <EditText
+                            android:id="@+id/etHora"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:background="@drawable/bg_input_rounded"
+                            android:hint="10:00"
+                            android:inputType="time"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Horário previsto *"
-                    android:textStyle="bold"
+                    android:layout_marginBottom="4dp"
+                    android:text="Duração prevista (em minutos) *"
+                    android:textColor="#015E30"
                     android:textSize="12sp"
-                    android:layout_marginBottom="4dp" />
+                    android:textStyle="bold" />
 
                 <EditText
-                    android:id="@+id/etHora"
+                    android:id="@+id/etDuracao"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_input_rounded"
+                    android:hint="60"
+                    android:inputType="number"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:textSize="14sp" />
+
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="10:00"
-                    android:inputType="time" />
+                    android:layout_marginBottom="4dp"
+                    android:text="Disciplina (opcional)"
+                    android:textColor="#015E30"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etDisciplina"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_input_rounded"
+                    android:hint="TCC I / Banco de Dados"
+                    android:inputType="text"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Tipo de atendimento *"
+                    android:textColor="#015E30"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spTipoAtendimento"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_input_rounded" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Modalidade *"
+                    android:textColor="#015E30"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/rgModalidade"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/rbRemoto"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="24dp"
+                        android:checked="true"
+                        android:text="Remoto" />
+
+                    <RadioButton
+                        android:id="@+id/rbPresencial"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Presencial" />
+                </RadioGroup>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Local ou link da videoconferência *"
+                    android:textColor="#015E30"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etLocalLink"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_input_rounded"
+                    android:hint="https://meet.google.com/... ou Sala 101"
+                    android:inputType="textUri"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Descrição / objetivo *"
+                    android:textColor="#015E30"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etDescricao"
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_input_rounded"
+                    android:gravity="top"
+                    android:hint="Orientar estrutura dos capítulos..."
+                    android:inputType="textMultiLine"
+                    android:padding="10dp"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Observações iniciais (opcional)"
+                    android:textColor="#015E30"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etObservacoes"
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_input_rounded"
+                    android:gravity="top"
+                    android:hint="Trazer material de consulta..."
+                    android:inputType="textMultiLine"
+                    android:padding="10dp"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/btnSalvarAtendimento"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:backgroundTint="#015E30"
+                    android:text="Salvar Atendimento"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="10dp" />
+
             </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Menu Inferior de Navegação (Histórico | Início (no meio) | Agenda) -->
+    <LinearLayout
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:layout_gravity="bottom"
+        android:background="#FFFFFF"
+        android:elevation="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:weightSum="3">
+
+        <LinearLayout
+            android:id="@+id/btnNavHistorico"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                app:srcCompat="@drawable/ic_nav_history"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Acompanhamento"
+                android:textColor="#015E30"
+                android:textSize="11sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Duração prevista (em minutos) *"
-            android:textStyle="bold"
-            android:textSize="12sp"
-            android:layout_marginBottom="4dp" />
+        <LinearLayout
+            android:id="@+id/btnNavInicio"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
 
-        <EditText
-            android:id="@+id/etDuracao"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="60"
-            android:inputType="number"
-            android:layout_marginBottom="12dp" />
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                app:srcCompat="@drawable/ic_nav_home"
+                android:contentDescription="@null" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Disciplina (opcional)"
-            android:textStyle="bold"
-            android:textSize="12sp"
-            android:layout_marginBottom="4dp" />
-
-        <EditText
-            android:id="@+id/etDisciplina"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="TCC I / Banco de Dados"
-            android:inputType="text"
-            android:layout_marginBottom="12dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Tipo de atendimento *"
-            android:textStyle="bold"
-            android:textSize="12sp"
-            android:layout_marginBottom="4dp" />
-
-        <Spinner
-            android:id="@+id/spTipoAtendimento"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginBottom="12dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Modalidade *"
-            android:textStyle="bold"
-            android:textSize="12sp"
-            android:layout_marginBottom="4dp" />
-
-        <RadioGroup
-            android:id="@+id/rgModalidade"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="12dp">
-
-            <RadioButton
-                android:id="@+id/rbRemoto"
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Remoto"
-                android:checked="true"
-                android:layout_marginEnd="24dp" />
+                android:layout_marginTop="2dp"
+                android:text="Início"
+                android:textColor="#015E30"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
-            <RadioButton
-                android:id="@+id/rbPresencial"
+        <LinearLayout
+            android:id="@+id/btnNavAgenda"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                app:srcCompat="@drawable/ic_nav_add"
+                android:contentDescription="@null" />
+
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Presencial" />
-        </RadioGroup>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Local ou link da videoconferência *"
-            android:textStyle="bold"
-            android:textSize="12sp"
-            android:layout_marginBottom="4dp" />
-
-        <EditText
-            android:id="@+id/etLocalLink"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="https://meet.google.com/... ou Sala 101"
-            android:inputType="textUri"
-            android:layout_marginBottom="12dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Descrição / objetivo *"
-            android:textStyle="bold"
-            android:textSize="12sp"
-            android:layout_marginBottom="4dp" />
-
-        <EditText
-            android:id="@+id/etDescricao"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Orientar estrutura dos capítulos..."
-            android:inputType="textMultiLine"
-            android:lines="3"
-            android:layout_marginBottom="12dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Observações iniciais (opcional)"
-            android:textStyle="bold"
-            android:textSize="12sp"
-            android:layout_marginBottom="4dp" />
-
-        <EditText
-            android:id="@+id/etObservacoes"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Trazer material de consulta..."
-            android:inputType="textMultiLine"
-            android:lines="3"
-            android:layout_marginBottom="16dp" />
-
-        <Button
-            android:id="@+id/btnSalvarAtendimento"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Salvar Atendimento"
-            android:backgroundTint="#018D3E"
-            android:textColor="#FFFFFF" />
-
+                android:layout_marginTop="2dp"
+                android:text="Novo"
+                android:textColor="#015E30"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
-</ScrollView>
+</FrameLayout>

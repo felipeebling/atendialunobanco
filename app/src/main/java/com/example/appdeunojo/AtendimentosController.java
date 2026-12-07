@@ -18,7 +18,10 @@ public class AtendimentosController implements Serializable {
 
     public Atendimentos ProximoAtendimento(Professores pf) {
 
-        String sql = "SELECT atendimentos.id, atendimentos.aluno_id, alunos.nome, atendimentos.data_prevista, atendimentos.hora_prevista, atendimentos.descricao, atendimentos.local_link, atendimentos.tipo " +
+
+        String sql = "SELECT atendimentos.id, atendimentos.aluno_id, alunos.nome, atendimentos.data_prevista, atendimentos.hora_prevista, " +
+                "atendimentos.descricao, atendimentos.local_link, atendimentos.tipo, atendimentos.duracao, atendimentos.disciplina, " +
+                "atendimentos.modalidade, atendimentos.observacoes, atendimentos.situacao, atendimentos.motivo_cancelamento " +
                 "FROM atendimentos, alunos " +
                 "WHERE atendimentos.aluno_id = alunos.id AND atendimentos.professor_id = " + pf.getId() + " AND atendimentos.situacao = 'AGENDADO' AND atendimentos.data_prevista >= date('now') " +
                 "ORDER BY atendimentos.data_prevista ASC, atendimentos.hora_prevista ASC LIMIT 1 ; ";
@@ -37,8 +40,15 @@ public class AtendimentosController implements Serializable {
                 a.setDescricao(c.getString(5));
                 a.setLocalLink(c.getString(6));
                 a.setTipo(c.getString(7));
+                a.setDuracao(c.getInt(8));
+                a.setDisciplina(c.getString(9));
+                a.setModalidade(c.getString(10));
+                a.setObservacoes(c.getString(11));
+                a.setSituacao(c.getString(12));
+                if (!c.isNull(13)) {
+                    a.setMotivoCancelamento(c.getString(13));
+                }
                 a.setProfessorId(pf.getId());
-                a.setSituacao("AGENDADO");
 
                 c.close();
                 bd.close();
@@ -53,11 +63,15 @@ public class AtendimentosController implements Serializable {
         return null;
     }
 
+
     public List<Atendimentos> ConsultaHistoricoFiltrado(Professores pf, String nomeAluno, String situacao, String data) {
         ArrayList<Atendimentos> lista = new ArrayList<>();
-        if (pf == null) return lista;
 
-        String sql = "SELECT atendimentos.id, atendimentos.aluno_id, alunos.nome, atendimentos.data_prevista, atendimentos.hora_prevista, atendimentos.descricao, atendimentos.local_link, atendimentos.tipo, atendimentos.situacao, atendimentos.disciplina " +
+
+        String sql = "SELECT atendimentos.id, atendimentos.aluno_id, alunos.nome, atendimentos.data_prevista, atendimentos.hora_prevista, " +
+                "atendimentos.descricao, atendimentos.local_link, atendimentos.tipo, atendimentos.situacao, atendimentos.disciplina, " +
+                "atendimentos.duracao, atendimentos.modalidade, atendimentos.observacoes, atendimentos.motivo_cancelamento, " +
+                "atendimentos.conteudo_tratado, atendimentos.compareceu " +
                 "FROM atendimentos, alunos " +
                 "WHERE atendimentos.aluno_id = alunos.id AND atendimentos.professor_id = " + pf.getId();
 
@@ -92,6 +106,14 @@ public class AtendimentosController implements Serializable {
                     a.setTipo(c.getString(7));
                     a.setSituacao(c.getString(8));
                     a.setDisciplina(c.getString(9));
+                    a.setDuracao(c.getInt(10));
+                    a.setModalidade(c.getString(11));
+                    a.setObservacoes(c.getString(12));
+                    a.setMotivoCancelamento(c.getString(13));
+                    a.setConteudoTratado(c.getString(14));
+                    if (!c.isNull(15)) {
+                        a.setCompareceu(c.getInt(15) == 1);
+                    }
                     a.setProfessorId(pf.getId());
 
                     lista.add(a);
@@ -107,11 +129,15 @@ public class AtendimentosController implements Serializable {
     }
 
     public boolean insereAtendimento(Atendimentos at) {
+        String modalidade = at.getModalidade();
+        if (modalidade == null || modalidade.trim().isEmpty()) {
+            modalidade = "PRESENCIAL";
+        }
 
         String slq = "INSERT INTO Atendimentos " +
                 "(aluno_id, professor_id, data_prevista, hora_prevista, duracao, disciplina, tipo, modalidade, local_link, descricao, observacoes, situacao) "
                 + "VALUES ('" + at.getAlunoId() + "','" + at.getProfessorId() + "','" + at.getDataPrevista() + "','" + at.getHoraPrevista()
-                + "','" + at.getDuracao() + "','" + at.getDisciplina() + "','" + at.getTipo() + "','" + at.getModalidade() + "','" + at.getLocalLink() + "','" + at.getDescricao() + "','" + at.getObservacoes() + "','" + at.getSituacao() + "'); ";
+                + "','" + at.getDuracao() + "','" + at.getDisciplina() + "','" + at.getTipo() + "','" + modalidade + "','" + at.getLocalLink() + "','" + at.getDescricao() + "','" + at.getObservacoes() + "','" + at.getSituacao() + "'); ";
 
         try {
             SQLiteDatabase db = banco.getWritableDatabase();
@@ -122,11 +148,13 @@ public class AtendimentosController implements Serializable {
             System.out.println(ex);
             return false;
         }
-
-
     }
 
     public boolean AlteraAtendimento(Atendimentos at) {
+        String modalidade = at.getModalidade();
+        if (modalidade == null || modalidade.trim().isEmpty()) {
+            modalidade = "PRESENCIAL";
+        }
 
         String slq = "UPDATE Atendimentos SET " +
                 "aluno_id = '" + at.getAlunoId() + "', " +
@@ -136,7 +164,7 @@ public class AtendimentosController implements Serializable {
                 "duracao = '" + at.getDuracao() + "', " +
                 "disciplina = '" + at.getDisciplina() + "', " +
                 "tipo = '" + at.getTipo() + "', " +
-                "modalidade = '" + at.getModalidade() + "', " +
+                "modalidade = '" + modalidade + "', " +
                 "local_link = '" + at.getLocalLink() + "', " +
                 "descricao = '" + at.getDescricao() + "', " +
                 "observacoes = '" + at.getObservacoes() + "', " +
@@ -195,7 +223,7 @@ public class AtendimentosController implements Serializable {
     }
 
     public boolean CancelarAtendimento(Atendimentos at) {
-        String slq = "UPDATE Atendimentos SET situacao = 'CANCELADO' WHERE id = " + at.getId() + ";";
+        String slq = "UPDATE Atendimentos SET situacao = 'CANCELADO', motivo_cancelamento = '" + (at.getMotivoCancelamento() != null ? at.getMotivoCancelamento() : "") + "' WHERE id = " + at.getId() + ";";
 
         try {
             SQLiteDatabase db = banco.getWritableDatabase();

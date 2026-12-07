@@ -4,8 +4,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,6 +17,7 @@ public class TelaHome extends AppCompatActivity {
     private Button btnUsuarios, btnPerfil, btnNovoAgendamento, btnAcompanhamentos, btnCancelarProximo;
     private TextView tvsaudacao, tipo, descricao;
     private TextView tvDashAgendados, tvDashRealizados, tvDashCancelados;
+    private LinearLayout btnNavInicio, btnNavAgenda, btnNavHistorico;
     private Professores pf = new Professores();
     private Atendimentos proximo;
 
@@ -49,6 +50,10 @@ public class TelaHome extends AppCompatActivity {
         btnAcompanhamentos = findViewById(R.id.btnAcompanhamentos);
         btnCancelarProximo = findViewById(R.id.btnCancelarProximo);
 
+        btnNavInicio = findViewById(R.id.btnNavInicio);
+        btnNavAgenda = findViewById(R.id.btnNavAgenda);
+        btnNavHistorico = findViewById(R.id.btnNavHistorico);
+
         if (pf.getNome() != null) {
             String sau = "Seja Bem vindo " + pf.getNome();
             tvsaudacao.setText(sau);
@@ -56,29 +61,68 @@ public class TelaHome extends AppCompatActivity {
 
         carregarProximoAtendimento();
 
-        btnUsuarios.setOnClickListener(v -> startActivity(new Intent(this, TelaGerenciarUsuarios.class)));
-        btnPerfil.setOnClickListener(v -> {
-            Intent intent = new Intent(this, TelaPerfil.class);
-            intent.putExtra("professor", pf);
-            startActivity(intent);
-        });
-        btnNovoAgendamento.setOnClickListener(v -> {
-            Intent intent = new Intent(this, TelaNovoAtendimento.class);
-            intent.putExtra("professor", pf);
-            startActivity(intent);
-        });
-        btnAcompanhamentos.setOnClickListener(v -> {
-            Intent intent = new Intent(this, TelaHistoricoAtendimentos.class);
-            intent.putExtra("professor", pf);
-            startActivity(intent);
+        btnUsuarios.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(TelaHome.this, TelaGerenciarUsuarios.class));
+            }
         });
 
-        btnCancelarProximo.setOnClickListener(v -> {
-            if (proximo != null) {
-                Intent i = new Intent(TelaHome.this, TelaCancelarAtendimento.class);
-                i.putExtra("atendimento", proximo);
-                i.putExtra("professor", pf);
-                startActivity(i);
+        btnPerfil.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(TelaHome.this, TelaPerfil.class);
+                intent.putExtra("professor", pf);
+                startActivity(intent);
+            }
+        });
+
+        btnNovoAgendamento.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(TelaHome.this, TelaNovoAtendimento.class);
+                intent.putExtra("professor", pf);
+                startActivity(intent);
+            }
+        });
+
+        btnAcompanhamentos.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(TelaHome.this, TelaHistoricoAtendimentos.class);
+                intent.putExtra("professor", pf);
+                startActivity(intent);
+            }
+        });
+
+
+        btnNavAgenda.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(TelaHome.this, TelaNovoAtendimento.class);
+                intent.putExtra("professor", pf);
+                startActivity(intent);
+            }
+        });
+
+        btnNavHistorico.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(TelaHome.this, TelaHistoricoAtendimentos.class);
+                intent.putExtra("professor", pf);
+                startActivity(intent);
+            }
+        });
+
+        btnCancelarProximo.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (proximo != null) {
+                    Intent i = new Intent(TelaHome.this, TelaCancelarAtendimento.class);
+                    i.putExtra("atendimento", proximo);
+                    i.putExtra("professor", pf);
+                    startActivity(i);
+                }
             }
         });
     }

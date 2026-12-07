@@ -1,9 +1,13 @@
 package com.example.appdeunojo;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -24,6 +28,8 @@ public class TelaNovoAtendimento extends AppCompatActivity {
     private EditText etData, etHora, etDuracao, etDisciplina, etLocalLink, etDescricao, etObservacoes;
     private RadioGroup rgModalidade;
     private Button btnSalvarAtendimento;
+    private ImageView btnVoltar;
+    private LinearLayout btnNavInicio, btnNavAgenda, btnNavHistorico;
     private AlunosController alunosController;
     private AtendimentosController atendimentosController;
     private List<Alunos> alunosList = new ArrayList<>();
@@ -49,9 +55,12 @@ public class TelaNovoAtendimento extends AppCompatActivity {
 
         modoEdicao = getIntent().getBooleanExtra("modoEdicao", false);
         if (modoEdicao && getIntent().getSerializableExtra("atendimento") != null) {
+
+            // tela editar
             atendimentoEditado = (Atendimentos) getIntent().getSerializableExtra("atendimento");
         }
 
+        btnVoltar = findViewById(R.id.btnVoltar);
         tvTituloForm = findViewById(R.id.tvTituloForm);
         spEstudantes = findViewById(R.id.spEstudantes);
         spTipoAtendimento = findViewById(R.id.spTipoAtendimento);
@@ -64,6 +73,36 @@ public class TelaNovoAtendimento extends AppCompatActivity {
         etObservacoes = findViewById(R.id.etObservacoes);
         rgModalidade = findViewById(R.id.rgModalidade);
         btnSalvarAtendimento = findViewById(R.id.btnSalvarAtendimento);
+
+        btnNavInicio = findViewById(R.id.btnNavInicio);
+        btnNavAgenda = findViewById(R.id.btnNavAgenda);
+        btnNavHistorico = findViewById(R.id.btnNavHistorico);
+
+        btnVoltar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+
+        btnNavInicio.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(TelaNovoAtendimento.this, TelaHome.class);
+                intent.putExtra("professor", professorLogado);
+                startActivity(intent);
+                finish();
+            }
+        });
+
+        btnNavHistorico.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(TelaNovoAtendimento.this, TelaHistoricoAtendimentos.class);
+                intent.putExtra("professor", professorLogado);
+                startActivity(intent);
+            }
+        });
 
         rgModalidade.setOnCheckedChangeListener((group, checkedId) -> {
             if (checkedId == R.id.rbRemoto) {
@@ -83,71 +122,73 @@ public class TelaNovoAtendimento extends AppCompatActivity {
             preencherDadosParaEdicao();
         }
 
-        btnSalvarAtendimento.setOnClickListener(v -> {
+        btnSalvarAtendimento.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String data = etData.getText().toString().trim();
+                String hora = etHora.getText().toString().trim();
+                String duracaoStr = etDuracao.getText().toString().trim();
+                String descricao = etDescricao.getText().toString().trim();
 
-            String data = etData.getText().toString().trim();
-            String hora = etHora.getText().toString().trim();
-            String duracaoStr = etDuracao.getText().toString().trim();
-            String descricao = etDescricao.getText().toString().trim();
-
-            if (data.isEmpty() || hora.isEmpty() || duracaoStr.isEmpty() || descricao.isEmpty()) {
-                Toast.makeText(this, "Preencha todos os campos obrigatórios!", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            int alunoIda = spEstudantes.getSelectedItemPosition();
-
-            if (alunosList == null || alunosList.isEmpty() || alunoIda < 0 || alunoIda >= alunosList.size()) {
-                Toast.makeText(this, "Selecione um aluno válido!", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            int alunoId = alunosList.get(alunoIda).getId();
-            int duracao = Integer.parseInt(duracaoStr);
-            String tipo = spTipoAtendimento.getSelectedItem().toString();
-
-            String modalidade = "";
-            if (rgModalidade.getCheckedRadioButtonId() == R.id.rbPresencial) {
-                modalidade += "PRESENCIAL";
-            } else {
-                modalidade += "ONLINE";
-            }
-
-            Atendimentos at;
-            if (modoEdicao && atendimentoEditado != null) {
-                at = atendimentoEditado;
-            } else {
-                at = new Atendimentos();
-            }
-
-            if (professorLogado != null) {
-                at.setProfessorId(professorLogado.getId());
-            }
-            at.setAlunoId(alunoId);
-            at.setDataPrevista(data);
-            at.setHoraPrevista(hora);
-            at.setDuracao(duracao);
-            at.setTipo(tipo);
-            at.setModalidade(modalidade);
-            at.setDescricao(descricao);
-            at.setSituacao("AGENDADO");
-            at.setLocalLink(etLocalLink.getText().toString().trim());
-            at.setObservacoes(etObservacoes.getText().toString().trim());
-            at.setDisciplina(etDisciplina.getText().toString().trim());
-
-            if (modoEdicao) {
-                if (atendimentosController.AlteraAtendimento(at)) {
-                    Toast.makeText(this, "Atendimento atualizado com sucesso!", Toast.LENGTH_SHORT).show();
-                    finish();
-                } else {
-                    Toast.makeText(this, "Erro ao atualizar atendimento!", Toast.LENGTH_SHORT).show();
+                if (data.isEmpty() || hora.isEmpty() || duracaoStr.isEmpty() || descricao.isEmpty()) {
+                    Toast.makeText(TelaNovoAtendimento.this, "Preencha todos os campos obrigatórios!", Toast.LENGTH_SHORT).show();
+                    return;
                 }
-            } else {
-                if (atendimentosController.insereAtendimento(at)) {
-                    Toast.makeText(this, "Atendimento salvo com sucesso!", Toast.LENGTH_SHORT).show();
-                    finish();
+
+                int alunoIda = spEstudantes.getSelectedItemPosition();
+
+                if (alunosList == null || alunosList.isEmpty() || alunoIda < 0 || alunoIda >= alunosList.size()) {
+                    Toast.makeText(TelaNovoAtendimento.this, "Selecione um aluno válido!", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                int alunoId = alunosList.get(alunoIda).getId();
+                int duracao = Integer.parseInt(duracaoStr);
+                String tipo = spTipoAtendimento.getSelectedItem().toString();
+
+                String modalidade = "";
+                if (rgModalidade.getCheckedRadioButtonId() == R.id.rbPresencial) {
+                    modalidade += "PRESENCIAL";
                 } else {
-                    Toast.makeText(this, "Erro ao salvar atendimento!", Toast.LENGTH_SHORT).show();
+                    modalidade += "ONLINE";
+                }
+
+                Atendimentos at;
+                if (modoEdicao && atendimentoEditado != null) {
+                    at = atendimentoEditado;
+                } else {
+                    at = new Atendimentos();
+                }
+
+                if (professorLogado != null) {
+                    at.setProfessorId(professorLogado.getId());
+                }
+                at.setAlunoId(alunoId);
+                at.setDataPrevista(data);
+                at.setHoraPrevista(hora);
+                at.setDuracao(duracao);
+                at.setTipo(tipo);
+                at.setModalidade(modalidade);
+                at.setDescricao(descricao);
+                at.setSituacao("AGENDADO");
+                at.setLocalLink(etLocalLink.getText().toString().trim());
+                at.setObservacoes(etObservacoes.getText().toString().trim());
+                at.setDisciplina(etDisciplina.getText().toString().trim());
+
+                if (modoEdicao) {
+                    if (atendimentosController.AlteraAtendimento(at)) {
+                        Toast.makeText(TelaNovoAtendimento.this, "Atendimento atualizado com sucesso!", Toast.LENGTH_SHORT).show();
+                        finish();
+                    } else {
+                        Toast.makeText(TelaNovoAtendimento.this, "Erro ao atualizar atendimento!", Toast.LENGTH_SHORT).show();
+                    }
+                } else {
+                    if (atendimentosController.insereAtendimento(at)) {
+                        Toast.makeText(TelaNovoAtendimento.this, "Atendimento salvo com sucesso!", Toast.LENGTH_SHORT).show();
+                        finish();
+                    } else {
+                        Toast.makeText(TelaNovoAtendimento.this, "Erro ao salvar atendimento!", Toast.LENGTH_SHORT).show();
+                    }
                 }
             }
         });
@@ -175,6 +216,7 @@ public class TelaNovoAtendimento extends AppCompatActivity {
     }
 
     private void preencherDadosParaEdicao() {
+
         tvTituloForm.setText("Editar atendimento");
         btnSalvarAtendimento.setText("Atualizar Atendimento");
 

@@ -101,27 +101,7 @@ public class ProfessoresController implements Serializable {
         }
     }
 
-    public List<String> Consulta_usuario(String cod) {
-        List<String> listaDeUsuarios = new ArrayList<>();
-        String CONSULTA_USUARIO = "SELECT id_usr,login,senha FROM usuario WHERE id_usr = "
-                + cod + " ORDER BY login";
-        try {
-            SQLiteDatabase bd = banco.getReadableDatabase();
-            Cursor c = bd.rawQuery(CONSULTA_USUARIO, null);
-            if (c.moveToFirst()) {
-                do {
-                    String linha = "id :" + c.getString(0) + "\nLogin :"
-                            + c.getString(1) + "\nSenha :" + c.getString(2);
-                    listaDeUsuarios.add(linha);
-                } while (c.moveToNext());
-            }
-            c.close();
-            bd.close();
-            return listaDeUsuarios;
-        } catch (Exception ex) {
-            return null;
-        }
-    }
+
 
     public boolean recuperarSenha(String email) {
         String verifica = "SELECT id FROM professores WHERE email = '" + email + "'";

@@ -53,6 +53,7 @@ public class TelaGerenciarUsuarios extends AppCompatActivity {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
             btSalvarAluno.setVisibility(View.VISIBLE);
+
             String aluno =  parent.getItemAtPosition(position).toString();
             String alu[] = aluno.split("\n");
                 etNomeAluno.setText(alu[1]);
@@ -102,6 +103,7 @@ public class TelaGerenciarUsuarios extends AppCompatActivity {
     }
 
     private void carregarUsuarios() {
+        Toast.makeText(this, "carregamento", Toast.LENGTH_SHORT).show();
 
         List<Alunos> alunosList = alunosController.ConsultaAlunos();
         List<String> nomes = new ArrayList<>();

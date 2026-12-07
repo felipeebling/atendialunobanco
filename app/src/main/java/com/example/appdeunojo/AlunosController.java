@@ -26,6 +26,7 @@ public class AlunosController implements Serializable {
             db.close();
             return true;
         } catch (Exception ex) {
+            System.out.println(ex);
             return false;
         }
     }

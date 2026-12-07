@@ -35,17 +35,33 @@
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_weight="1"
-            android:hint="Data (ex: 14/11)"
+            android:hint="Data ( 2026-12-20)"
             android:inputType="date" />
     </LinearLayout>
 
-    <EditText
-        android:id="@+id/etPesquisarHistorico"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Pesquisar por aluno ou disciplina..."
-        android:inputType="text"
-        android:layout_marginBottom="16dp" />
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <EditText
+            android:id="@+id/etPesquisarHistorico"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Pesquisar por aluno..."
+            android:inputType="text" />
+
+        <Button
+            android:id="@+id/btnFiltrar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Buscar"
+            android:backgroundTint="#018D3E"
+            android:textColor="#FFFFFF"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
 
     <ListView
         android:id="@+id/lvHistorico"

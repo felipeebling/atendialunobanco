@@ -28,6 +28,7 @@ public class TelaCancelarAtendimento extends AppCompatActivity {
         });
 
         Atendimentos at = (Atendimentos) getIntent().getSerializableExtra("atendimento");
+        Professores pf = (Professores) getIntent().getSerializableExtra("professor");
         AtendimentosController ac = new AtendimentosController(this);
 
         etMotivoCancelamento = findViewById(R.id.etMotivoCancelamento);
@@ -41,15 +42,15 @@ public class TelaCancelarAtendimento extends AppCompatActivity {
                 return;
             }
 
-            if (ac.CancelarAtendimento(at) ){
-                Intent i = new Intent(TelaCancelarAtendimento.this, TelaHome.class);
-                Toast.makeText(this, "Atendimento cancelado com sucesso.", Toast.LENGTH_SHORT).show();
-                startActivity(i);
-            }else{
-                Toast.makeText(this, "Erro ao cancelar atendimento", Toast.LENGTH_SHORT).show();
+            if (at != null) {
+                at.setMotivoCancelamento(motivo);
+                if (ac.CancelarAtendimento(at)) {
+                    Toast.makeText(this, "Atendimento cancelado com sucesso.", Toast.LENGTH_SHORT).show();
+                    finish();
+                } else {
+                    Toast.makeText(this, "Erro ao cancelar atendimento", Toast.LENGTH_SHORT).show();
+                }
             }
-
-
         });
 
         btnManterAtendimento.setOnClickListener(v -> finish());

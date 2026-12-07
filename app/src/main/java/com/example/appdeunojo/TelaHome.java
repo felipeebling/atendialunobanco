@@ -18,6 +18,7 @@ public class TelaHome extends AppCompatActivity {
     private TextView tvsaudacao, tipo, descricao;
     private TextView tvDashAgendados, tvDashRealizados, tvDashCancelados;
     private Professores pf = new Professores();
+    private Atendimentos proximo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,38 +54,67 @@ public class TelaHome extends AppCompatActivity {
             tvsaudacao.setText(sau);
         }
 
-        AtendimentosController ac = new AtendimentosController(this);
-        Atendimentos proximo = ac.ProximoAtendimento(pf);
-
-        if (proximo != null) {
-            tipo.setText(proximo.getTipo());
-            String info = "Aluno: " + proximo.getNomeAluno() + "\nData: " + proximo.getDataPrevista() + " às " + proximo.getHoraPrevista()
-                    + "No " + proximo.getLocalLink();
-            descricao.setText(info);
-        } else {
-            btnCancelarProximo.setVisibility(View.INVISIBLE);
-            tipo.setText("Sem atendimentos");
-            descricao.setText("Nenhum atendimento agendado.");
-        }
+        carregarProximoAtendimento();
 
         btnUsuarios.setOnClickListener(v -> startActivity(new Intent(this, TelaGerenciarUsuarios.class)));
         btnPerfil.setOnClickListener(v -> {
             Intent intent = new Intent(this, TelaPerfil.class);
             intent.putExtra("professor", pf);
             startActivity(intent);
-
         });
-        btnNovoAgendamento.setOnClickListener(v -> startActivity(new Intent(this, TelaNovoAtendimento.class)));
-        btnAcompanhamentos.setOnClickListener(v -> startActivity(new Intent(this, TelaHistoricoAtendimentos.class)));
+        btnNovoAgendamento.setOnClickListener(v -> {
+            Intent intent = new Intent(this, TelaNovoAtendimento.class);
+            intent.putExtra("professor", pf);
+            startActivity(intent);
+        });
+        btnAcompanhamentos.setOnClickListener(v -> {
+            Intent intent = new Intent(this, TelaHistoricoAtendimentos.class);
+            intent.putExtra("professor", pf);
+            startActivity(intent);
+        });
 
-        btnCancelarProximo.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+        btnCancelarProximo.setOnClickListener(v -> {
+            if (proximo != null) {
                 Intent i = new Intent(TelaHome.this, TelaCancelarAtendimento.class);
-                 i.putExtra("atendimento",proximo);
-
+                i.putExtra("atendimento", proximo);
+                i.putExtra("professor", pf);
+                startActivity(i);
             }
         });
+    }
 
+    private void atualizaTela() {
+        this.recreate();
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        if (pf != null) {
+            atualizaTela();
+        }
+    }
+
+    private void carregarProximoAtendimento() {
+        AtendimentosController ac = new AtendimentosController(this);
+        proximo = ac.ProximoAtendimento(pf);
+
+        if (proximo != null) {
+            btnCancelarProximo.setVisibility(View.VISIBLE);
+            tipo.setText(proximo.getTipo());
+
+            String local = proximo.getLocalLink();
+            if (local == null || local.trim().isEmpty()) {
+                local = "Não informado";
+            }
+
+            String info = "Aluno: " + proximo.getNomeAluno() + "\nData: " + proximo.getDataPrevista() + " às " + proximo.getHoraPrevista()
+                    + "\nLocal: " + local;
+            descricao.setText(info);
+        } else {
+            btnCancelarProximo.setVisibility(View.INVISIBLE);
+            tipo.setText("Sem atendimentos");
+            descricao.setText("Nenhum atendimento agendado.");
+        }
     }
 }

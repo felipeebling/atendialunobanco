@@ -63,7 +63,7 @@ public class usuariocontrole {
     }
 
     public void atualiza_usuario(usuario usr) {
-        String ATUALIZA_USUARIO = "UPDATE TABLE usuario SET login = " + usr.getLogin() + ", senha =" + usr.getSenha() + " WHERE id_usr = " + usr.getId();
+        String ATUALIZA_USUARIO = "UPDATE usuario SET login = '" + usr.getLogin() + "', senha ='" + usr.getSenha() + "' WHERE id_usr = " + usr.getId();
         try {
             SQLiteDatabase db = banco.getWritableDatabase();
             db.execSQL(ATUALIZA_USUARIO);

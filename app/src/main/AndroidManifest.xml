@@ -12,23 +12,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.atendialunobanco">
         <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".TelaAnuncie"
-            android:exported="false"
-            android:theme="@style/Theme.atendialunobanco"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".TelaClassificados"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".telaItemAnuncio"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".TelaLogin"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
@@ -38,10 +21,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".item_anuncio"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".TelaCadastro"
             android:exported="false"

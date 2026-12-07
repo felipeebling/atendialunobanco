@@ -3,6 +3,7 @@ package com.example.appdeunojo;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Spinner;
@@ -19,7 +20,11 @@ import java.util.List;
 public class TelaHistoricoAtendimentos extends AppCompatActivity {
     private EditText etPesquisarHistorico, etFiltroData;
     private Spinner spFiltroSituacao;
+    private Button btnFiltrar;
     private ListView lvHistorico;
+    private Professores pf;
+    private AtendimentosController ac;
+    private List<Atendimentos> listaFiltrada = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,29 +37,82 @@ public class TelaHistoricoAtendimentos extends AppCompatActivity {
             return insets;
         });
 
+        if (getIntent().getSerializableExtra("professor") != null) {
+            pf = (Professores) getIntent().getSerializableExtra("professor");
+        }
+
         etPesquisarHistorico = findViewById(R.id.etPesquisarHistorico);
         etFiltroData = findViewById(R.id.etFiltroData);
         spFiltroSituacao = findViewById(R.id.spFiltroSituacao);
+        btnFiltrar = findViewById(R.id.btnFiltrar);
         lvHistorico = findViewById(R.id.lvHistorico);
 
+        ac = new AtendimentosController(this);
+
         carregarFiltros();
+        aplicarFiltros();
 
-        List<String> amostra = new ArrayList<>();
-        amostra.add("Ana Souza · Banco de Dados\nRealizado · 05/11 · 14h\nConsultar resultado ›");
-        amostra.add("Felipe Ebling · TCC I\nAgendado · 14/11 · 10h\nConsultar detalhes ›");
-
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, amostra);
-        lvHistorico.setAdapter(adapter);
+        btnFiltrar.setOnClickListener(v -> aplicarFiltros());
 
         lvHistorico.setOnItemClickListener((parent, view, position, id) -> {
-            Intent intent = new Intent(this, TelaDetalhesAtendimento.class);
-            startActivity(intent);
+            if (listaFiltrada != null && position >= 0 && position < listaFiltrada.size()) {
+                Atendimentos atSelecionado = listaFiltrada.get(position);
+                Intent intent = new Intent(this, TelaDetalhesAtendimento.class);
+                //passa atendi e profesor
+                intent.putExtra("atendimento", atSelecionado);
+                intent.putExtra("professor", pf);
+                startActivity(intent);
+            }
         });
     }
 
     private void carregarFiltros() {
-        String[] situacoes = {"Todas", "Agendado", "Realizado", "Cancelado"};
+        String[] situacoes = {"Todas", "AGENDADO", "REALIZADO", "CANCELADO"};
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, situacoes);
         spFiltroSituacao.setAdapter(adapter);
+    }
+
+    private void aplicarFiltros() {
+
+        String situacao = "Todas";
+        if (spFiltroSituacao.getSelectedItem() != null) {
+            situacao = spFiltroSituacao.getSelectedItem().toString();
+        }
+
+        String nomeAluno = etPesquisarHistorico.getText().toString().trim();
+        String data = etFiltroData.getText().toString().trim();
+
+        listaFiltrada = ac.ConsultaHistoricoFiltrado(pf, nomeAluno, situacao, data);
+
+        List<String> itensExibicao = new ArrayList<>();
+
+        if (listaFiltrada != null && !listaFiltrada.isEmpty()) {
+            for (Atendimentos at : listaFiltrada) {
+                String disciplina = at.getTipo();
+                if (at.getDisciplina() != null && !at.getDisciplina().isEmpty()) {
+                    disciplina = at.getDisciplina();
+                }
+
+                String item = "Aluno: " + at.getNomeAluno() + " · " + disciplina + "\nStatus: " + at.getSituacao() + " · " + at.getDataPrevista() + " às " + at.getHoraPrevista();
+                itensExibicao.add(item);
+            }
+        } else {
+            itensExibicao.add("Nenhum atendimento encontrado");
+        }
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, itensExibicao);
+        lvHistorico.setAdapter(adapter);
+    }
+
+    private void atualizaTela() {
+        this.recreate();
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        if (pf != null) {
+            atualizaTela();
+        }
     }
 }

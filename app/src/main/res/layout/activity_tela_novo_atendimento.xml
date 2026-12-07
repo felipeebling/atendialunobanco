@@ -14,6 +14,7 @@
         android:padding="16dp">
 
         <TextView
+            android:id="@+id/tvTituloForm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Novo atendimento"
@@ -36,21 +37,58 @@
             android:layout_height="48dp"
             android:layout_marginBottom="12dp" />
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Data e Horário *"
-            android:textStyle="bold"
-            android:textSize="12sp"
-            android:layout_marginBottom="4dp" />
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
 
-        <EditText
-            android:id="@+id/etDataHorario"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="14/11/2026 · 10:00"
-            android:inputType="datetime"
-            android:layout_marginBottom="12dp" />
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginEnd="8dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Data prevista *"
+                    android:textStyle="bold"
+                    android:textSize="12sp"
+                    android:layout_marginBottom="4dp" />
+
+                <EditText
+                    android:id="@+id/etData"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="2026-11-14"
+                    android:inputType="date" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="8dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Horário previsto *"
+                    android:textStyle="bold"
+                    android:textSize="12sp"
+                    android:layout_marginBottom="4dp" />
+
+                <EditText
+                    android:id="@+id/etHora"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="10:00"
+                    android:inputType="time" />
+            </LinearLayout>
+        </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
@@ -114,6 +152,7 @@
             android:layout_marginBottom="12dp">
 
             <RadioButton
+                android:id="@+id/rbRemoto"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Remoto"
@@ -121,6 +160,7 @@
                 android:layout_marginEnd="24dp" />
 
             <RadioButton
+                android:id="@+id/rbPresencial"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Presencial" />

@@ -153,6 +153,47 @@ public class AtendimentosController implements Serializable {
         }
     }
 
+    public int contaAtendimentos(int professorId, String situacao) {
+        String sql = "SELECT COUNT(*) FROM atendimentos WHERE professor_id = " + professorId + " AND situacao = '" + situacao + "'";
+        try {
+            SQLiteDatabase bd = banco.getReadableDatabase();
+            Cursor c = bd.rawQuery(sql, null);
+            int count = 0;
+            if (c.moveToFirst()) {
+                count = c.getInt(0);
+            }
+            c.close();
+            bd.close();
+            return count;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return 0;
+        }
+    }
+
+    public boolean RegistrarResultado(Atendimentos at) {
+        int comp = 0;
+        if (at.getCompareceu() != null && at.getCompareceu()) {
+            comp = 1;
+        }
+
+        String slq = "UPDATE Atendimentos SET " +
+                "situacao = '" + at.getSituacao() + "', " +
+                "conteudo_tratado = '" + at.getConteudoTratado() + "', " +
+                "compareceu = " + comp + ", " +
+                "observacoes = '" + at.getObservacoes() + "' " +
+                "WHERE id = " + at.getId() + ";";
+
+        try {
+            SQLiteDatabase db = banco.getWritableDatabase();
+            db.execSQL(slq);
+            db.close();
+            return true;
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
     public boolean CancelarAtendimento(Atendimentos at) {
         String slq = "UPDATE Atendimentos SET situacao = 'CANCELADO' WHERE id = " + at.getId() + ";";
 

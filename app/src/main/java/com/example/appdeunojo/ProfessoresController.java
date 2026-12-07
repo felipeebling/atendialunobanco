@@ -123,6 +123,32 @@ public class ProfessoresController implements Serializable {
         }
     }
 
+    public boolean recuperarSenha(String email) {
+        String verifica = "SELECT id FROM professores WHERE email = '" + email + "'";
+        try {
+            SQLiteDatabase bd = banco.getReadableDatabase();
+            Cursor c = bd.rawQuery(verifica, null);
+            boolean encontrou = false;
+            int id = -1;
 
+            if (c.moveToFirst()) {
+                encontrou = true;
+                id = c.getInt(0);
+            }
+            c.close();
+            bd.close();
+
+            if (encontrou) {
+                String atualiza = "UPDATE professores SET senha = '12345' WHERE id = " + id;
+                SQLiteDatabase dbWrite = banco.getWritableDatabase();
+                dbWrite.execSQL(atualiza);
+                dbWrite.close();
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 
 }

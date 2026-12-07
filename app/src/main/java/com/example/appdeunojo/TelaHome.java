@@ -97,6 +97,17 @@ public class TelaHome extends AppCompatActivity {
 
     private void carregarProximoAtendimento() {
         AtendimentosController ac = new AtendimentosController(this);
+        
+        // Atualiza os contadores do Dashboard
+        int qtdAgendados = ac.contaAtendimentos(pf.getId(), "AGENDADO");
+        int qtdRealizados = ac.contaAtendimentos(pf.getId(), "REALIZADO") + ac.contaAtendimentos(pf.getId(), "PARCIAL");
+        int qtdCancelados = ac.contaAtendimentos(pf.getId(), "CANCELADO") + ac.contaAtendimentos(pf.getId(), "NAO_COMPARECEU");
+        
+        tvDashAgendados.setText(String.valueOf(qtdAgendados));
+        tvDashRealizados.setText(String.valueOf(qtdRealizados));
+        tvDashCancelados.setText(String.valueOf(qtdCancelados));
+
+        // Atualiza o próximo atendimento
         proximo = ac.ProximoAtendimento(pf);
 
         if (proximo != null) {

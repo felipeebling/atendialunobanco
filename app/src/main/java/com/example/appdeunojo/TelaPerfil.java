@@ -12,11 +12,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import android.widget.EditText;
+
 public class TelaPerfil extends AppCompatActivity {
 
-    private TextView tvPerfilNome, tvPerfilEmail, tvPerfilIdentificacao;
+    private EditText tvPerfilNome, tvPerfilEmail, tvPerfilIdentificacao, tvPerfilSenha;
     private Button btnVoltarPerfil,btnEditar;
-    private  Professores pf = null;
+    private Professores pf = null;
     private ProfessoresController pc = new ProfessoresController(TelaPerfil.this);
 
     @Override
@@ -33,6 +35,7 @@ public class TelaPerfil extends AppCompatActivity {
         tvPerfilNome = findViewById(R.id.tvPerfilNome);
         tvPerfilEmail = findViewById(R.id.tvPerfilEmail);
         tvPerfilIdentificacao = findViewById(R.id.tvPerfilIdentificacao);
+        tvPerfilSenha = findViewById(R.id.tvPerfilSenha);
         btnVoltarPerfil = findViewById(R.id.btnVoltarPerfil);
         btnEditar = findViewById(R.id.btnEditarPerfil);
 
@@ -44,9 +47,10 @@ public class TelaPerfil extends AppCompatActivity {
         }
 
         if (pf != null) {
-            tvPerfilNome.setText(pf.getNome() );
-            tvPerfilEmail.setText(pf.getEmail() );
-            tvPerfilIdentificacao.setText( pf.getIdentificacaoInstitucional() );
+            tvPerfilNome.setText(pf.getNome());
+            tvPerfilEmail.setText(pf.getEmail());
+            tvPerfilIdentificacao.setText(pf.getIdentificacaoInstitucional());
+            tvPerfilSenha.setText(pf.getSenha());
         }
 
         btnVoltarPerfil.setOnClickListener(v -> finish());
@@ -55,17 +59,20 @@ public class TelaPerfil extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                String senha = pf.getSenha();
+                String senha = tvPerfilSenha.getText().toString();
                 int id = pf.getId();
 
-                Professores pfa = new Professores(tvPerfilNome.getText().toString(),tvPerfilIdentificacao.getText().toString(),
-                        tvPerfilEmail.getText().toString(),senha);
+                Professores pfa = new Professores(tvPerfilNome.getText().toString(), tvPerfilIdentificacao.getText().toString(),
+                        tvPerfilEmail.getText().toString(), senha);
                 pfa.setId(id);
 
-                if(pc.atualizaProf(pfa))
+                if (pc.atualizaProf(pfa)) {
+
+                    getIntent().putExtra("professor", pfa);
                     atualizou();
-                else
+                } else {
                     natualizou();
+                }
 
             }
         });

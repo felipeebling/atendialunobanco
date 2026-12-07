@@ -22,11 +22,12 @@
         android:layout_height="wrap_content"
         android:text="Nome" />
 
-    <TextView
+    <EditText
         android:id="@+id/tvPerfilNome"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
+        android:inputType="textPersonName"
         android:textSize="18sp" />
 
     <TextView
@@ -35,11 +36,12 @@
         android:layout_height="wrap_content"
         android:text="Email" />
 
-    <TextView
+    <EditText
         android:id="@+id/tvPerfilEmail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
+        android:inputType="textEmailAddress"
         android:textSize="18sp" />
 
     <TextView
@@ -48,11 +50,26 @@
         android:layout_height="wrap_content"
         android:text="Identificação" />
 
-    <TextView
+    <EditText
         android:id="@+id/tvPerfilIdentificacao"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="32dp"
+        android:inputType="text"
+        android:textSize="18sp" />
+
+    <TextView
+        android:id="@+id/textView7"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Senha" />
+
+    <EditText
+        android:id="@+id/tvPerfilSenha"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:inputType="textPassword"
         android:textSize="18sp" />
 
     <Button

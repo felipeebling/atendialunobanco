@@ -13,7 +13,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class TelaRecuperarSenha extends AppCompatActivity {
-    private EditText etEmailRecuperacao, etConfirmaEmail;
+    private EditText etEmailRecuperacao;
     private Button btnSolicitarRecuperacao, btnVoltarLogin;
 
     @Override
@@ -28,30 +28,27 @@ public class TelaRecuperarSenha extends AppCompatActivity {
         });
 
         etEmailRecuperacao = findViewById(R.id.etEmailRecuperacao);
-        etConfirmaEmail = findViewById(R.id.etConfirmaEmail);
         btnSolicitarRecuperacao = findViewById(R.id.btnSolicitarRecuperacao);
         btnVoltarLogin = findViewById(R.id.btnVoltarLogin);
 
+        ProfessoresController pc = new ProfessoresController(this);
+
         btnSolicitarRecuperacao.setOnClickListener(v -> {
-            String email = etEmailRecuperacao.getText().toString().trim();
-            String confirma = etConfirmaEmail.getText().toString().trim();
+            String email = etEmailRecuperacao.getText().toString().trim().toLowerCase();
 
-            if (email.isEmpty() || confirma.isEmpty()) {
-                Toast.makeText(this, "Preencha todos os campos", Toast.LENGTH_SHORT).show();
+            if (email.isEmpty()) {
+                Toast.makeText(this, "Preencha o e-mail", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            if (!email.equals(confirma)) {
-                Toast.makeText(this, "Os e-mails não conferem", Toast.LENGTH_SHORT).show();
-                return;
+            if (pc.recuperarSenha(email)) {
+                Toast.makeText(this, "Senha resetada para '12345'. Faça login e altere no Perfil.", Toast.LENGTH_LONG).show();
+                finish();
+            } else {
+                Toast.makeText(this, "E-mail não encontrado.", Toast.LENGTH_SHORT).show();
             }
-
-            Toast.makeText(this, "Se existir uma conta vinculada ao e-mail, as orientações serão enviadas.", Toast.LENGTH_LONG).show();
-            finish();
         });
 
-        btnVoltarLogin.setOnClickListener(v -> {
-            finish();
-        });
+        btnVoltarLogin.setOnClickListener(v -> finish());
     }
 }

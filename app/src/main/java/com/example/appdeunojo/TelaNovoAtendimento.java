@@ -122,6 +122,8 @@ public class TelaNovoAtendimento extends AppCompatActivity {
             preencherDadosParaEdicao();
         }
 
+        //salavar atendimento
+
         btnSalvarAtendimento.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -135,14 +137,14 @@ public class TelaNovoAtendimento extends AppCompatActivity {
                     return;
                 }
 
-                int alunoIda = spEstudantes.getSelectedItemPosition();
+                int posicao = spEstudantes.getSelectedItemPosition();
 
-                if (alunosList == null || alunosList.isEmpty() || alunoIda < 0 || alunoIda >= alunosList.size()) {
-                    Toast.makeText(TelaNovoAtendimento.this, "Selecione um aluno válido!", Toast.LENGTH_SHORT).show();
-                    return;
-                }
 
-                int alunoId = alunosList.get(alunoIda).getId();
+                //pega o a
+
+
+                int alunoId = alunosList.get(posicao).getId();
+
                 int duracao = Integer.parseInt(duracaoStr);
                 String tipo = spTipoAtendimento.getSelectedItem().toString();
 
@@ -154,6 +156,7 @@ public class TelaNovoAtendimento extends AppCompatActivity {
                 }
 
                 Atendimentos at;
+
                 if (modoEdicao && atendimentoEditado != null) {
                     at = atendimentoEditado;
                 } else {

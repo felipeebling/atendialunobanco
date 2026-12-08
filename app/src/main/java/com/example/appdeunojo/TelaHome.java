@@ -118,6 +118,8 @@ public class TelaHome extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 if (proximo != null) {
+
+                    //passa o atendimento e o prof
                     Intent i = new Intent(TelaHome.this, TelaCancelarAtendimento.class);
                     i.putExtra("atendimento", proximo);
                     i.putExtra("professor", pf);
